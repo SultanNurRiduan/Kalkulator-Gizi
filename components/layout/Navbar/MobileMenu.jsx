@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X, ChevronDown } from "lucide-react";
 
@@ -132,6 +133,12 @@ const MobileTopItem = ({ item, pathname, onNavigate }) => {
 const MobileMenu = ({ open, onClose, links, pathname }) => {
   const closeButtonRef = useRef(null);
   const triggerFocusRef = useRef(null);
+  const [mounted, setMounted] = useState(false);
+
+  // Portal hanya bisa dipakai di client, pastikan document sudah ada
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Tutup menu otomatis saat resize ke desktop
   useEffect(() => {
@@ -159,7 +166,20 @@ const MobileMenu = ({ open, onClose, links, pathname }) => {
     triggerFocusRef.current?.focus?.();
   }, [open, onClose]);
 
-  return (
+  // Kunci scroll body saat drawer terbuka (opsional tapi umum untuk drawer mobile)
+  useEffect(() => {
+    if (open) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [open]);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <>
       {/* Overlay */}
       <div
@@ -179,7 +199,7 @@ const MobileMenu = ({ open, onClose, links, pathname }) => {
         className={`fixed top-0 right-0 z-50 h-dvh w-[82%] max-w-sm md:hidden
                     bg-white border-l border-primary/10
                     shadow-2xl shadow-primary-dark/20
-                    transition-transform duration-420 ease-[cubic-bezier(0.32,0.72,0,1)]
+                    transition-transform duration-[420ms] ease-[cubic-bezier(0.32,0.72,0,1)]
                     ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between px-4 h-16 border-b border-primary/10">
@@ -211,7 +231,8 @@ const MobileMenu = ({ open, onClose, links, pathname }) => {
           ))}
         </div>
       </div>
-    </>
+    </>,
+    document.body
   );
 };
 

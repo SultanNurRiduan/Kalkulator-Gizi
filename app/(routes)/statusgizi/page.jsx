@@ -94,7 +94,7 @@ export default function StatusGiziPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-primary/5 via-white to-white">
+    <div className="min-h-screen bg-gradient-to-b">
       <main className="mx-auto max-w-2xl px-4 py-10">
         <div className="mb-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -241,10 +241,6 @@ export default function StatusGiziPage() {
           >
             {loading ? 'Menghitung…' : 'Hitung Status Gizi'}
           </button>
-
-          <p className="text-center text-[11px] text-[var(--muted)]">
-            API endpoint: <code className="font-mono">/api/status-gizi</code>
-          </p>
         </form>
       </main>
     </div>

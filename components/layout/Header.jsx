@@ -54,7 +54,7 @@ function findPage(items, pathname, parents = []) {
 
 export default function Header({
   bgImage =
-    'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=80',
+    '/images/posyandu.png',
 }) {
   const pathname = usePathname();
 
@@ -98,7 +98,7 @@ export default function Header({
           key={pathname}
           src={bgImage}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-top"
           initial={{ opacity: 0, scale: 1.08 }}
           animate={{
             opacity: 1,
