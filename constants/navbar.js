@@ -10,24 +10,6 @@ export const navbarLinks = [
     href: "/agenda",
   },
   {
-    label: "Informasi",
-    href: "/informasi",
-    submenu: [
-      {
-        label: "Gizi Anak",
-        href: "/informasi/GiziAnak",
-      },
-      {
-        label: "Gizi Ibu Hamil",
-        href: "/informasi/GiziIbuHamil",
-      },
-      {
-        label: "Gizi Umum",
-        href: "/informasi/GiziUmum",
-      },
-    ],
-  },
-  {
     label: "Mpasi",
     href: "/mpasi",
     submenu: [
@@ -60,6 +42,24 @@ export const navbarLinks = [
             href: "/mpasi/SnackMPasi/12-23-Bulan",
           },
         ],
+      },
+    ],
+  },
+  {
+    label: "Informasi",
+    href: "/informasi",
+    submenu: [
+      {
+        label: "Gizi Anak",
+        href: "/informasi/GiziAnak",
+      },
+      {
+        label: "Gizi Ibu Hamil",
+        href: "/informasi/GiziIbuHamil",
+      },
+      {
+        label: "Gizi Umum",
+        href: "/informasi/GiziUmum",
       },
     ],
   },

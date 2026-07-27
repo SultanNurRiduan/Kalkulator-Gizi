@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppLayout from "@/components/layout/index.jsx";
+import BannerHome from "@/app/(routes)/(home)/BannerHome.jsx";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,7 +25,9 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-          <AppLayout>{children}</AppLayout>
+          <AppLayout banner={<BannerHome />}>
+            {children}
+          </AppLayout>
       </body>
     </html>
   );

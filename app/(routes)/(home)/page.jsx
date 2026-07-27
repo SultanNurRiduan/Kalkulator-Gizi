@@ -1,10 +1,16 @@
 import React from 'react'
-import PageHeader from '@/components/layout/Header.jsx'
+import HeroHome from './HeroHome'
+import InformasiCategories from './InformasiCategories'
+import MapsHome from './MapsHome'
 
 const Home = () => {
   return (
 
-        <div> nfdnf</div>
+        <div>
+          <HeroHome/>
+          <InformasiCategories/>
+          <MapsHome/>
+        </div>
   )
 }
 export default Home
