@@ -5,21 +5,21 @@ import Image from "next/image";
 
 const slides = [
   {
-    image: "/images/Banner1.jpg",
+    image: "/images/Banners1.jpg",
     badge: "Layanan Konsultasi Gizi Masyarakat",
     titleLight: "Teman",
     titleAccent: "SiGIZI",
     subtitle: "Memberikan intervensi sesuai masalah yang sedang dialami",
   },
   {
-    image: "/images/Banner2.jpg",
+    image: "/images/Banners2.jpg",
     badge: "Pemantauan Tumbuh Kembang Balita",
     titleLight: "Cegah",
     titleAccent: "Stunting",
     subtitle: "Deteksi dini masalah gizi sejak usia balita",
   },
   {
-    image: "/images/Banner3.jpg",
+    image: "/images/Banners3.jpg",
     badge: "Edukasi & Pendampingan Gizi",
     titleLight: "Sehat",
     titleAccent: "Bersama",

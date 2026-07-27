@@ -67,4 +67,8 @@ export const navbarLinks = [
     label: "Status Gizi",
     href: "/statusgizi",
   },
+  {
+    label: "Kelompok 78",
+    href: "/kkn78",
+  },
 ];

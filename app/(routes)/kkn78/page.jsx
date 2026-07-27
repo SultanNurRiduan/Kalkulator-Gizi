@@ -1,0 +1,196 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { Users, ChevronLeft, ChevronRight, X } from "lucide-react";
+
+// Ganti data ini dengan foto & nama anggota kelompok yang sebenarnya
+const anggotaKelompok = [
+  { id: 1, nama: "Nama Anggota 1", foto: "/anggota/Sultan.JPG" },
+  { id: 2, nama: "Nama Anggota 2", foto: "/anggota/Akmal.JPG" },
+  { id: 3, nama: "Nama Anggota 3", foto: "/anggota/Ana.JPG" },
+  { id: 4, nama: "Nama Anggota 4", foto: "/anggota/Dewinta.JPG" },
+  { id: 5, nama: "Nama Anggota 5", foto: "/anggota/Naila.JPG" },
+  { id: 6, nama: "Nama Anggota 6", foto: "/anggota/Nurul.JPG" },
+  { id: 7, nama: "Nama Anggota 7", foto: "/anggota/Syifa.JPG" },
+  { id: 8, nama: "Nama Anggota 8", foto: "/anggota/Giska.JPG" },
+];
+
+// Ganti/tambah foto banner di sini — bisa foto kegiatan, foto bersama, dll
+const bannerSlides = [
+  { id: 1, src: "/kkn78/KKN78.JPG", alt: "Foto seluruh anggota Kelompok 78" },
+  { id: 2, src: "/kkn78/KKN78Q.JPG", alt: "Kegiatan Kelompok 78" },
+  { id: 3, src: "/kkn78/KKN78W.JPG", alt: "Kegiatan Kelompok 78" },
+  { id: 4, src: "/kkn78/KKN78E.JPG", alt: "Kegiatan Kelompok 78" },
+];
+
+function BannerSlider({ slides, autoPlayMs = 4000 }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % slides.length);
+    }, autoPlayMs);
+    return () => clearInterval(timer);
+  }, [slides.length, autoPlayMs]);
+
+  const goTo = (index) => {
+    setActive((index + slides.length) % slides.length);
+  };
+
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-accent/10 shadow-sm">
+      {slides.map((slide, index) => (
+        <img
+          key={slide.id}
+          src={slide.src}
+          alt={slide.alt}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+            index === active ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => goTo(active - 1)}
+            aria-label="Slide sebelumnya"
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 text-primary-dark shadow-sm transition-all hover:bg-white"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            aria-label="Slide berikutnya"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1.5 text-primary-dark shadow-sm transition-all hover:bg-white"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Ke slide ${index + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  index === active ? "w-6 bg-primary" : "w-2 bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function MemberCard({ nama, jabatan, foto, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md"
+    >
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-accent/15">
+        {foto ? (
+          <img
+            src={foto}
+            alt={nama}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-accent-dark">
+            <Users className="h-10 w-10" />
+          </div>
+        )}
+      </div>
+      <div className="px-3 py-3 text-center">
+        <p className="text-sm font-semibold leading-tight text-primary-dark">
+          {nama}
+        </p>
+        <p className="mt-0.5 text-xs text-muted">{jabatan}</p>
+      </div>
+    </button>
+  );
+}
+
+function MemberModal({ anggota, onClose }) {
+  if (!anggota) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 py-8"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-lg"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Tutup"
+          className="absolute right-3 top-3 z-10 rounded-full bg-white/80 p-1.5 text-primary-dark shadow-sm transition-all hover:bg-white"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div className="relative aspect-[3/4] w-full bg-accent/15">
+          {anggota.foto ? (
+            <img
+              src={anggota.foto}
+              alt={anggota.nama}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-accent-dark">
+              <Users className="h-16 w-16" />
+            </div>
+          )}
+        </div>
+
+        <div className="px-4 py-4 text-center">
+          <p className="text-base font-semibold text-primary-dark">
+            {anggota.nama}
+          </p>
+          <p className="mt-0.5 text-sm text-muted">{anggota.jabatan}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Kelompok78() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8">
+      <BannerSlider slides={bannerSlides} />
+
+      <p className="mt-6 text-center text-sm leading-relaxed text-foreground/80 sm:text-base">
+        Kelompok 78 Kuliah Kerja Nyata (KKN) beranggotakan mahasiswa/i lintas
+        program studi yang mengabdi bersama di lokasi penempatan. Berikut
+        daftar anggota kelompok kami.
+      </p>
+
+      <div className="mt-8 grid grid-cols-2 gap-4">
+        {anggotaKelompok.map((anggota) => (
+          <MemberCard
+            key={anggota.id}
+            {...anggota}
+            onClick={() => setSelected(anggota)}
+          />
+        ))}
+      </div>
+
+      <MemberModal anggota={selected} onClose={() => setSelected(null)} />
+    </div>
+  );
+}

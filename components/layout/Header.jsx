@@ -54,7 +54,7 @@ function findPage(items, pathname, parents = []) {
 
 export default function Header({
   bgImage =
-    '/images/posyandu.png',
+    '/images/posyandu.jpg',
 }) {
   const pathname = usePathname();
 
@@ -86,7 +86,7 @@ export default function Header({
 
   return (
     <div
-      className="relative h-[320px] overflow-hidden"
+      className="relative h-[420px] overflow-hidden"
       style={{ perspective: 1200 }}
       onMouseMove={handleMove}
       onMouseEnter={() => setHovering(true)}
