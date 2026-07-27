@@ -45,37 +45,31 @@ const InformasiCategories = () => {
           <Link
             key={href}
             href={href}
-            className="group relative overflow-hidden rounded-2xl border border-black/5 shadow-sm hover:shadow-2xl transition-all duration-500 p-6 flex flex-col items-start min-h-[260px]"
+            className="group relative overflow-hidden rounded-2xl border border-black/5 shadow-md hover:shadow-2xl transition-all duration-500 p-6 flex flex-col items-start min-h-[280px]"
           >
-            {/* Background image, hidden by default, fades in on hover */}
+            {/* Background image, always visible */}
             <div
-              className="absolute inset-0 bg-cover bg-center scale-105 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 ease-out"
+              className="absolute inset-0 bg-cover bg-center scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
               style={{ backgroundImage: `url(${image})` }}
             />
 
-            {/* Base background color, fades out on hover */}
-            <div className="absolute inset-0 bg-white group-hover:opacity-0 transition-opacity duration-500" />
-
-            {/* Dark gradient overlay for readability on hover */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Dark gradient overlay for readability, deepens on hover */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20 group-hover:from-black/90 group-hover:via-black/60 transition-all duration-500" />
 
             {/* Content */}
             <div className="relative z-10 flex flex-col items-start h-full w-full">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 group-hover:bg-white/15 backdrop-blur-sm flex items-center justify-center mb-4 transition-colors duration-500">
-                <Icon
-                  size={22}
-                  className="text-primary-dark group-hover:text-white transition-colors duration-500"
-                />
+              <div className="w-12 h-12 rounded-lg bg-white/15 backdrop-blur-sm flex items-center justify-center mb-4 group-hover:bg-white/25 transition-colors duration-500">
+                <Icon size={22} className="text-white" />
               </div>
 
-              <h3 className="text-lg font-bold text-foreground group-hover:text-white transition-colors duration-500">
+              <h3 className="text-lg font-bold text-white transition-colors duration-500">
                 {title}
               </h3>
-              <p className="mt-2 text-sm text-[var(--muted)] group-hover:text-white/85 leading-relaxed transition-colors duration-500">
+              <p className="mt-2 text-sm text-white/85 leading-relaxed transition-colors duration-500">
                 {description}
               </p>
 
-              <span className="mt-auto pt-4 text-sm font-semibold text-primary-dark group-hover:text-white inline-flex items-center gap-1 transition-colors duration-500">
+              <span className="mt-auto pt-4 text-sm font-semibold text-white inline-flex items-center gap-1">
                 Lihat artikel
                 <span className="group-hover:translate-x-1 transition-transform duration-300">
                   →
