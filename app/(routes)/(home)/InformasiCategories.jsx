@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Baby, HeartPulse, Apple } from "lucide-react";
 
 const categories = [
@@ -41,16 +42,21 @@ const InformasiCategories = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        {categories.map(({ title, description, href, icon: Icon, image }) => (
+        {categories.map(({ title, description, href, icon: Icon, image }, index) => (
           <Link
             key={href}
             href={href}
             className="group relative overflow-hidden rounded-2xl border border-black/5 shadow-md hover:shadow-2xl transition-all duration-500 p-6 flex flex-col items-start min-h-[280px]"
           >
             {/* Background image, always visible */}
-            <div
-              className="absolute inset-0 bg-cover bg-center scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
-              style={{ backgroundImage: `url(${image})` }}
+            <Image
+              src={image}
+              alt={title}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 380px"
+              quality={75}
+              priority={index === 0}
+              className="object-cover scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
             />
 
             {/* Dark gradient overlay for readability, deepens on hover */}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { Users, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 // Ganti data ini dengan foto, nama, dan program studi anggota kelompok yang sebenarnya
@@ -41,12 +42,15 @@ function BannerSlider({ slides, autoPlayMs = 4000 }) {
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-accent/10 shadow-sm">
       {slides.map((slide, index) => (
-        <img
+        <Image
           key={slide.id}
           src={slide.src}
           alt={slide.alt}
-          loading={index === 0 ? "eager" : "lazy"}
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-in-out ${
+          fill
+          sizes="(max-width: 768px) 100vw, 800px"
+          quality={80}
+          priority={index === 0}
+          className={`object-cover object-top transition-opacity duration-700 ease-in-out ${
             index === active ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -101,11 +105,13 @@ function MemberCard({ nama, prodi, foto, onClick }) {
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-accent/15">
         {foto ? (
-          <img
+          <Image
             src={foto}
             alt={nama}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 50vw, 200px"
+            quality={80}
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-accent-dark">
@@ -148,10 +154,13 @@ function MemberModal({ anggota, onClose }) {
 
         <div className="relative aspect-[3/4] w-full bg-accent/15">
           {anggota.foto ? (
-            <img
+            <Image
               src={anggota.foto}
               alt={anggota.nama}
-              className="h-full w-full object-cover"
+              fill
+              sizes="(max-width: 640px) 100vw, 448px"
+              quality={85}
+              className="object-cover"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-accent-dark">
@@ -181,7 +190,7 @@ export default function Kelompok78() {
       <BannerSlider slides={bannerSlides} />
 
       <p className="mt-6 text-center text-sm leading-relaxed text-foreground/80 sm:text-base">
-        Tim pengembang GiziApp terdiri dari mahasiswa **Universitas Muhammadiyah Pontianak** yang berkolaborasi dalam merancang, mengembangkan, dan mengimplementasikan aplikasi sebagai media pendukung pemantauan status gizi anak bagi masyarakat dan kader Posyandu di Desa Limbung.
+        Tim pengembang GiziApp terdiri dari mahasiswa <strong>Universitas Muhammadiyah Pontianak</strong> yang berkolaborasi dalam merancang, mengembangkan, dan mengimplementasikan aplikasi sebagai media pendukung pemantauan status gizi anak bagi masyarakat dan kader Posyandu di Desa Limbung.
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-4">

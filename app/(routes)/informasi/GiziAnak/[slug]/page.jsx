@@ -48,7 +48,15 @@ export default async function ArticleDetailPage({ params }) {
           {article.image && (
             <figure className="mt-6">
               <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-                <Image src={article.image} alt={article.title} fill className="object-cover" />
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 700px"
+                  quality={80}
+                  priority
+                  className="object-cover"
+                />
               </div>
               {article.imageCaption && (
                 <figcaption className="mt-2 text-xs text-[var(--muted)] italic">

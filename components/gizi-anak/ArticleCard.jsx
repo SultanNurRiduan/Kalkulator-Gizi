@@ -47,6 +47,9 @@ const ArticleCard = ({ article, basePath = "/informasi/GiziAnak" }) => {
                 src={article.image}
                 alt={article.title}
                 fill
+                sizes="(max-width: 768px) 100vw, 224px"
+                quality={75}
+                loading="lazy"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>

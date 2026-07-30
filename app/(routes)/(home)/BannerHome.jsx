@@ -5,21 +5,21 @@ import Image from "next/image";
 
 const slides = [
   {
-    image: "/images/Banners1.jpg",
+    image: "/images/Bannerss1.jpg",
     badge: "Layanan Deteksi Gizi Masyarakat",
     titleLight: "Gizi",
     titleAccent: "App",
     subtitle: "Membantu masyarakat Indonesia untuk hidup lebih sehat dan mencegah stunting",
   },
   {
-    image: "/images/Banners2.jpg",
+    image: "/images/Bannerss2.jpg",
     badge: "Pemantauan Tumbuh Kembang Balita",
     titleLight: "Cegah",
     titleAccent: "Stunting",
     subtitle: "Deteksi dini masalah gizi sejak usia balita",
   },
   {
-    image: "/images/Banners3.jpg",
+    image: "/images/Bannerss3.jpg",
     badge: "Edukasi & Pendampingan Gizi",
     titleLight: "Sehat",
     titleAccent: "Bersama",
@@ -39,12 +39,14 @@ export default function BannerHome() {
   const next = useCallback(() => goTo(active + 1), [active, goTo]);
   const prev = useCallback(() => goTo(active - 1), [active, goTo]);
 
+  // Dependency dikosongkan supaya interval tetap konsisten setiap 5 detik,
+  // tidak ter-reset saat user klik dot/panah secara manual.
   useEffect(() => {
     const timer = setInterval(() => {
       setActive((prevIndex) => (prevIndex + 1) % slides.length);
     }, AUTOPLAY_DELAY);
     return () => clearInterval(timer);
-  }, [active]);
+  }, []);
 
   return (
     // full-bleed: keluar dari padding/max-width parent-nya apapun, tetap mentok ke tepi layar
@@ -63,9 +65,11 @@ export default function BannerHome() {
           >
             <Image
               src={slide.image}
-              alt={slide.badge}
+              alt={`${slide.titleLight} ${slide.titleAccent} - ${slide.subtitle}`}
               fill
               priority={index === 0}
+              sizes="100vw"
+              quality={80}
               className="object-cover"
             />
             {/* dark overlay for readability */}
