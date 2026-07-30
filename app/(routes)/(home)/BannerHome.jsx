@@ -6,10 +6,10 @@ import Image from "next/image";
 const slides = [
   {
     image: "/images/Banners1.jpg",
-    badge: "Layanan Konsultasi Gizi Masyarakat",
-    titleLight: "Teman",
-    titleAccent: "SiGIZI",
-    subtitle: "Memberikan intervensi sesuai masalah yang sedang dialami",
+    badge: "Layanan Deteksi Gizi Masyarakat",
+    titleLight: "Gizi",
+    titleAccent: "App",
+    subtitle: "Membantu masyarakat Indonesia untuk hidup lebih sehat dan mencegah stunting",
   },
   {
     image: "/images/Banners2.jpg",

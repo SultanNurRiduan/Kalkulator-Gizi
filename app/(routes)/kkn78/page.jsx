@@ -3,16 +3,16 @@
 import React, { useEffect, useState } from "react";
 import { Users, ChevronLeft, ChevronRight, X } from "lucide-react";
 
-// Ganti data ini dengan foto & nama anggota kelompok yang sebenarnya
+// Ganti data ini dengan foto, nama, dan program studi anggota kelompok yang sebenarnya
 const anggotaKelompok = [
-  { id: 1, nama: "Nama Anggota 1", foto: "/anggota/Sultan.JPG" },
-  { id: 2, nama: "Nama Anggota 2", foto: "/anggota/Akmal.JPG" },
-  { id: 3, nama: "Nama Anggota 3", foto: "/anggota/Ana.JPG" },
-  { id: 4, nama: "Nama Anggota 4", foto: "/anggota/Dewinta.JPG" },
-  { id: 5, nama: "Nama Anggota 5", foto: "/anggota/Naila.JPG" },
-  { id: 6, nama: "Nama Anggota 6", foto: "/anggota/Nurul.JPG" },
-  { id: 7, nama: "Nama Anggota 7", foto: "/anggota/Syifa.JPG" },
-  { id: 8, nama: "Nama Anggota 8", foto: "/anggota/Giska.JPG" },
+  { id: 1, nama: "SULTAN NUR RIDUAN", prodi: "Teknik Informatika", foto: "/anggota/Sultan.JPG" },
+  { id: 2, nama: "MUHAMMAD AKHSANUL AKMAL", prodi: "Ilmu Hukum", foto: "/anggota/Akmal.JPG" },
+  { id: 3, nama: "ANA MARIA GIVANSIA", prodi: "Ilmu Kesehatan Masyarakat", foto: "/anggota/Ana.JPG" },
+  { id: 4, nama: "DEWINTA MURTI SARI", prodi: "Psikologi", foto: "/anggota/Dewinta.JPG" },
+  { id: 5, nama: "NAILAH SEPTIANTI", prodi: "Psikologi", foto: "/anggota/Naila.JPG" },
+  { id: 6, nama: "NURUL HAJJA", prodi: "Ilmu Kesehatan Masyarakat", foto: "/anggota/Nurul.JPG" },
+  { id: 7, nama: "SYIFA KAMILA MARWA", prodi: "Manajemen", foto: "/anggota/Syifa.JPG" },
+  { id: 8, nama: "GISKA LESTARI INTAN PURNAMASARI", prodi: "Ilmu Kesehatan Masyarakat", foto: "/anggota/Giska.JPG" },
 ];
 
 // Ganti/tambah foto banner di sini — bisa foto kegiatan, foto bersama, dll
@@ -45,6 +45,7 @@ function BannerSlider({ slides, autoPlayMs = 4000 }) {
           key={slide.id}
           src={slide.src}
           alt={slide.alt}
+          loading={index === 0 ? "eager" : "lazy"}
           className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-in-out ${
             index === active ? "opacity-100" : "opacity-0"
           }`}
@@ -91,7 +92,7 @@ function BannerSlider({ slides, autoPlayMs = 4000 }) {
   );
 }
 
-function MemberCard({ nama, jabatan, foto, onClick }) {
+function MemberCard({ nama, prodi, foto, onClick }) {
   return (
     <button
       type="button"
@@ -103,6 +104,7 @@ function MemberCard({ nama, jabatan, foto, onClick }) {
           <img
             src={foto}
             alt={nama}
+            loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
@@ -115,7 +117,9 @@ function MemberCard({ nama, jabatan, foto, onClick }) {
         <p className="text-sm font-semibold leading-tight text-primary-dark">
           {nama}
         </p>
-        <p className="mt-0.5 text-xs text-muted">{jabatan}</p>
+        {prodi && (
+          <p className="mt-0.5 text-xs text-muted">{prodi}</p>
+        )}
       </div>
     </button>
   );
@@ -160,7 +164,9 @@ function MemberModal({ anggota, onClose }) {
           <p className="text-base font-semibold text-primary-dark">
             {anggota.nama}
           </p>
-          <p className="mt-0.5 text-sm text-muted">{anggota.jabatan}</p>
+          {anggota.prodi && (
+            <p className="mt-0.5 text-sm text-muted">{anggota.prodi}</p>
+          )}
         </div>
       </div>
     </div>
@@ -175,9 +181,7 @@ export default function Kelompok78() {
       <BannerSlider slides={bannerSlides} />
 
       <p className="mt-6 text-center text-sm leading-relaxed text-foreground/80 sm:text-base">
-        Kelompok 78 Kuliah Kerja Nyata (KKN) beranggotakan mahasiswa/i lintas
-        program studi yang mengabdi bersama di lokasi penempatan. Berikut
-        daftar anggota kelompok kami.
+        Tim pengembang GiziApp terdiri dari mahasiswa **Universitas Muhammadiyah Pontianak** yang berkolaborasi dalam merancang, mengembangkan, dan mengimplementasikan aplikasi sebagai media pendukung pemantauan status gizi anak bagi masyarakat dan kader Posyandu di Desa Limbung.
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-4">

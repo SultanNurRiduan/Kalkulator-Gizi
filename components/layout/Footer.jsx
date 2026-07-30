@@ -2,15 +2,14 @@ import React from "react";
 import Link from "next/link";
 import {
   FaInstagram,
-  FaFacebookF,
-  FaWhatsapp,
-} from "react-icons/fa";
+  FaTiktok,
+  FaXTwitter,
+} from "react-icons/fa6";
 import {
   HiOutlineLocationMarker,
   HiOutlinePhone,
   HiOutlineMail,
 } from "react-icons/hi";
-import { GiHealthNormal } from "react-icons/gi";
 import { navbarLinks } from "@/constants/navbar";
 
 const Footer = () => {
@@ -139,26 +138,31 @@ const Footer = () => {
 
             <div className="flex gap-4">
 
+              
+              
               <a
-                href="#"
+                  href="https://www.tiktok.com/@kkn.78.limbung?_r=1&_t=ZS-98Saupdaapt"
                 className="w-11 h-11 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition"
               >
-                <FaFacebookF />
+                <FaTiktok />
               </a>
 
+              
               <a
-                href="#"
+                  href="https://www.instagram.com/kelompok78limbung?igsh=MXdzOHFscDQycmp1dg=="
                 className="w-11 h-11 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition"
               >
                 <FaInstagram />
               </a>
 
+              
               <a
                 href="#"
                 className="w-11 h-11 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition"
               >
-                <FaWhatsapp />
-              </a>
+                <FaXTwitter />
+                </a>  
+              
 
             </div>
           </div>
@@ -178,7 +182,7 @@ const Footer = () => {
             <span className="text-accent font-semibold">
               GiziApp
             </span>
-            . Semua Hak Cipta Dilindungi.
+            . Hak Cipta Kelompok KKN78
           </p>
 
           <div className="flex gap-6 text-white/60">

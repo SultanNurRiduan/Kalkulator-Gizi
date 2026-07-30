@@ -46,14 +46,7 @@ export default function HeroHome() {
 
         {/* Description */}
         <p className="text-muted leading-relaxed md:text-lg">
-          Teman SiGIZI adalah salah satu program yang dibuat oleh Puskesmas
-          Kecamatan Cakung yang diprakarsai oleh Erren Nurul Hikmah dengan
-          tujuan upaya Promotif (Promosi) dan Preventif (Pencegahan) dalam
-          masalah kesehatan khususnya masalah wasting dan severly wasting. Di
-          mana sampai saat ini Cakung masih menjadi wilayah dengan jumlah
-          balita wasting dan severly wasting paling banyak di wilayah jakarta
-          timur. Selain itu balita dengan status gizi wasting dan severly
-          wasting memiliki resiko juga stunting dan severly stunting.
+          GiziApp merupakan aplikasi yang dikembangkan oleh mahasiswa Universitas Muhammadiyah Pontianak sebagai upaya mendukung peningkatan pelayanan kesehatan masyarakat, khususnya dalam pemantauan status gizi anak. Aplikasi ini diperuntukkan bagi masyarakat umum serta kader Posyandu di Desa Limbung untuk membantu proses pencatatan, pemantauan, dan evaluasi pertumbuhan anak berdasarkan standar WHO. Melalui GiziApp, diharapkan deteksi dini terhadap permasalahan gizi seperti stunting, wasting, underweight, maupun kondisi gizi lainnya dapat dilakukan secara lebih cepat, akurat, dan mudah, sehingga mendukung upaya promotif dan preventif dalam meningkatkan kesehatan anak.
         </p>
       </div>
     </section>
