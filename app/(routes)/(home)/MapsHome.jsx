@@ -12,13 +12,13 @@ const Popup = dynamic(() => import("react-leaflet").then((m) => m.Popup), { ssr:
 // TODO: konfirmasi ulang nama kecamatan ke aparat desa/rekan KKN sebelum publish
 const locations = [
   {
-    name: "Posyandu Desa Mulyorejo",
+    name: "Desa Mulyorejo",
     address: "Dusun Mulyorejo, Desa Limbung, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat",
     lat: -0.1433131728504387,
     lng: 109.3933033931378,
   },
   {
-    name: "Posyandu Desa Sidomulyo",
+    name: "Desa Sidomulyo",
     address: "Dusun Sidomulyo, Desa Limbung, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat",
     lat: -0.16562669983274103,
     lng: 109.38904177496458,

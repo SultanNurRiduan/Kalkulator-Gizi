@@ -4,6 +4,13 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Users, ChevronLeft, ChevronRight, X } from "lucide-react";
 
+// Ganti data ini dengan foto dan nama Dosen Pembimbing Lapangan yang sebenarnya
+const dosenPembimbing = {
+  nama: "Elly Trisnawati",
+  gelar: "S.K.M., M.Sc",
+  foto: "/anggota/buelly.jpeg",
+};
+
 // Ganti data ini dengan foto, nama, dan program studi anggota kelompok yang sebenarnya
 const anggotaKelompok = [
   { id: 1, nama: "SULTAN NUR RIDUAN", prodi: "Teknik Informatika", foto: "/anggota/Sultan.JPG" },
@@ -23,6 +30,42 @@ const bannerSlides = [
   { id: 3, src: "/kkn78/KKN78W.JPG", alt: "Kegiatan Kelompok 78" },
   { id: 4, src: "/kkn78/KKN78E.JPG", alt: "Kegiatan Kelompok 78" },
 ];
+
+function DplCard({ nama, gelar, foto, onClick }) {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={`Lihat foto ${nama}`}
+        className="group relative h-40 w-40 overflow-hidden rounded-full border-4 border-white shadow-md ring-2 ring-primary/40 transition-transform hover:scale-105 sm:h-52 sm:w-52"
+      >
+        {foto ? (
+          <Image
+            src={foto}
+            alt={nama}
+            fill
+            sizes="208px"
+            quality={85}
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-accent/15 text-accent-dark">
+            <Users className="h-14 w-14" />
+          </div>
+        )}
+      </button>
+
+      <p className="mt-4 text-sm font-medium uppercase tracking-wide text-muted">
+        Dosen Pembimbing Lapangan
+      </p>
+      <p className="mt-1 text-lg font-semibold text-primary-dark">
+        {nama}
+      </p>
+      {gelar && <p className="text-base text-muted">{gelar}</p>}
+    </div>
+  );
+}
 
 function BannerSlider({ slides, autoPlayMs = 4000 }) {
   const [active, setActive] = useState(0);
@@ -187,7 +230,20 @@ export default function Kelompok78() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <BannerSlider slides={bannerSlides} />
+      <DplCard
+        {...dosenPembimbing}
+        onClick={() =>
+          setSelected({
+            nama: dosenPembimbing.nama,
+            prodi: dosenPembimbing.gelar,
+            foto: dosenPembimbing.foto,
+          })
+        }
+      />
+
+      <div className="mt-6">
+        <BannerSlider slides={bannerSlides} />
+      </div>
 
       <p className="mt-6 text-center text-sm leading-relaxed text-foreground/80 sm:text-base">
         Tim pengembang GiziApp terdiri dari mahasiswa <strong>Universitas Muhammadiyah Pontianak</strong> yang berkolaborasi dalam merancang, mengembangkan, dan mengimplementasikan aplikasi sebagai media pendukung pemantauan status gizi anak bagi masyarakat dan kader Posyandu di Desa Limbung.
