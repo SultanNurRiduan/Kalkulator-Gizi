@@ -1,10 +1,9 @@
 import React from 'react'
-import PageHeader from '@/components/layout/Header.jsx'
+
 
 const Agenda = () => {
   return (
     <div className="min-h-[60vh] flex flex-col">
-      <PageHeader title="Agenda" description="Jadwal kegiatan KKN Kelompok 78" />
 
       <div className="flex-1 flex items-center justify-center px-4">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-16">
